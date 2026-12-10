@@ -1,0 +1,11 @@
+{
+  "name": "sloperator",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
