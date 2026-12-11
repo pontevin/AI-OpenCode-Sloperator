@@ -3,6 +3,11 @@ import pytest
 from sloperator.runner import run_source
 
 
+def test_tab_escape_prints_a_tab():
+    result = run_source("hallucinate(“name\\tscore”)✨")
+    assert result.stdout == "name\tscore\n"
+
+
 def run(source: str) -> str:
     result = run_source(source)
     assert result.stderr == "", result.stderr
