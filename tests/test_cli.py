@@ -19,6 +19,24 @@ def test_runs_a_file():
     assert completed.stderr == ""
 
 
+def test_check_validates_without_executing(tmp_path: Path):
+    program = tmp_path / "valid.slop"
+    program.write_text("hallucinate(“should not print”)✨\nundefined_name✨\n", encoding="utf-8")
+    completed = run_cli("--check", str(program))
+    assert completed.returncode == 0
+    assert completed.stdout == ""
+    assert completed.stderr == ""
+
+
+def test_check_reports_syntax_errors(tmp_path: Path):
+    program = tmp_path / "invalid.slop"
+    program.write_text("slop value✨\n", encoding="utf-8")
+    completed = run_cli("--check", str(program))
+    assert completed.returncode == 1
+    assert completed.stdout == ""
+    assert "SlopLang syntax error" in completed.stderr
+
+
 def test_error_goes_to_stderr_after_earlier_output(tmp_path: Path):
     program = tmp_path / "boom.slop"
     program.write_text("hallucinate(“before”)✨\nhallucinate(missing)✨\n", encoding="utf-8")
