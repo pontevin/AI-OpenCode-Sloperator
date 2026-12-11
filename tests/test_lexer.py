@@ -9,8 +9,9 @@ def types(source: str) -> list[TokenType]:
 
 
 def test_keywords_operators_and_emoji():
-    assert types("slop x = ✅ && !❌✨") == [
+    assert types("slop loadbearing x = ✅ && !❌✨") == [
         TokenType.SLOP,
+        TokenType.LOADBEARING,
         TokenType.IDENTIFIER,
         TokenType.EQUAL,
         TokenType.TRUE,

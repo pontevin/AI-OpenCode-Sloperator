@@ -79,6 +79,21 @@ hallucinate(x)✨"""
     assert run(source) == "2\n"
 
 
+def test_loadbearing_declaration_can_be_read():
+    assert run("loadbearing answer = 40 + 2✨\nhallucinate(answer)✨") == "42\n"
+
+
+def test_loadbearing_assignment_fails():
+    assert fails("loadbearing answer = 42✨\nanswer = 0✨") == (
+        "SlopLang runtime error at line 2: cannot assign to immutable binding 'answer'"
+    )
+
+
+def test_loadbearing_in_function_scope():
+    source = "clanker answer() { loadbearing value = 42✨ ship value✨ }\nhallucinate(answer())✨"
+    assert run(source) == "42\n"
+
+
 def test_loop_body_is_a_fresh_scope_each_iteration():
     source = """slop i = 0✨
 ralph i < 3 {
