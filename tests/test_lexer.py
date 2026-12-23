@@ -62,6 +62,7 @@ def test_string_tab_escape():
         ('"hi"', 1, "straight quotes are not supported, use “ and ” for strings"),
         ("x;", 1, "semicolons are not supported, end statements with ✨"),
         ("\n// nope", 2, "comments start with an em dash (—), not //"),
+        ("— this is a comment\n@", 2, "unexpected character '@'"),
         ("– nope", 1, "'–' is an en dash, comments start with an em dash (—)"),
         ("x”", 1, "unexpected closing quote ” without an opening “"),
         ("“abc", 1, "unterminated string"),
