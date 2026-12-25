@@ -8,6 +8,15 @@ def test_tab_escape_prints_a_tab():
     assert result.stdout == "name\tscore\n"
 
 
+def test_hallucinate_prints_any_number_of_arguments_separated_by_spaces():
+    source = "clanker empty() { }\nhallucinate(“name”, 42, ✅, empty())✨"
+    assert run(source) == "name 42 ✅ nil\n"
+
+
+def test_hallucinate_without_arguments_prints_an_empty_line():
+    assert run("hallucinate()✨") == "\n"
+
+
 def run(source: str) -> str:
     result = run_source(source)
     assert result.stderr == "", result.stderr
